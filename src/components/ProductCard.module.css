@@ -9,6 +9,7 @@
   border-radius: 30px;
   background: var(--color-0);
   box-shadow: 0 0 7.5px rgb(0 0 0 / 10%);
+  font-family: var(--font-display);
   transition:
     transform 150ms ease-out,
     box-shadow 150ms ease-out;
@@ -88,6 +89,7 @@
   line-clamp: 3;
   font-size: 15px;
   font-weight: 700;
+  line-height: normal;
   letter-spacing: -0.75px;
   color: var(--color-860);
 }
@@ -126,6 +128,12 @@
   width: 40.5px;
   height: 40.5px;
   padding: 6px;
+  border: 0;
   border-radius: 75px;
   background: var(--color-100);
+  transition: background-color 150ms ease-out;
+}
+
+.arrow:hover {
+  background: var(--srtr-green);
 }

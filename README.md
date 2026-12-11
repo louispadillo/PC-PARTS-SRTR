@@ -1,6 +1,6 @@
 # SRTR
 
-A pretend PC parts shop built with React + Vite for a school assignment. Users can browse by category and search. Saving to cart and a mock purchase come later. No real transactions take place.
+A pretend PC parts shop built with React, TypeScript and Vite for a school assignment. Users can browse by category, search, add parts to a cart and go through a mock checkout. No real transactions take place.
 
 ## Getting started
 
@@ -10,6 +10,23 @@ npm run dev
 ```
 
 The first `npm run dev` or `npm run build` downloads the [PCPartPicker Parts Dataset](https://huggingface.co/datasets/Doshiba/pcpartpicker-parts-dataset) (about 26 MB) and generates the catalog in `public/data/`. Run `npm run catalog` to refresh it.
+
+`npm run build` type-checks and builds. `npm run lint` runs oxlint.
+
+## Pages
+
+- **Home** (`/`): category bar, search with live suggestions, and the product grid. The search and category are kept in the URL (`/?q=9070&category=gpu`), so the header search works from every page.
+- **Cart drawer** (`src/components/CartDrawer.tsx`): opens when a product is added. Focus trap, `Esc` to close, scroll lock, and focus goes back to the button that opened it.
+- **Cart page** (`/cart`): quantity stepper, remove, promo code, free shipping progress, totals, checkout button.
+- **Checkout** (`/checkout`): contact, delivery and card fields with formatting and inline validation (email, Luhn, expiry, CVC length, required fields, focus on the first error). An empty cart redirects back to `/cart`.
+- **Confirmation** (`/order/SR-XXXXXX`): receipt, delivery window in business days, card ending, totals. Survives a refresh in the same tab.
+
+## Demo values
+
+- Promo codes: `SRTR10` (10% off) and `FREESHIP` (free shipping).
+- Test card: `4242 4242 4242 4242`, any future expiry, any 3-digit CVC.
+- Shipping: $12.99 flat, free over $900. Promotions and thresholds live in `src/lib/pricing.ts`.
+- Stock: the dataset has no stock levels, so every part allows up to 10 per order (`DEFAULT_STOCK` in `src/data/catalog.ts`).
 
 ## Data
 
@@ -38,6 +55,30 @@ How the script processes the data:
 
 The dataset is MIT-licensed and was scraped from PCPartPicker. Product images belong to their owners. They are used here only for a non-commercial school project.
 
+### Catalog and cart
+
+The catalog (`src/data/catalog.ts`) uses dollar prices. The cart, checkout and orders use integer cents (`Product` in `src/types.ts`). `toCartProduct()` converts one into the other when a part is added to the cart.
+
+Each cart line stores a snapshot of its product, so the cart doesn't have to load the whole catalog to show what's in it. The cart and promo code are saved in `localStorage` (`srtr.cart.v2`) and the last order in `sessionStorage`. Card data is never stored.
+
+## Where things are
+
+```
+scripts/        build-catalog.mjs (dataset -> public/data)
+src/
+  cart/         context, reducer, localStorage restore
+  components/   header, search bar, category bar, product grid and card, cart drawer, fields
+  data/         catalog client, search, sort and filters
+  hooks/        product loading and search suggestions
+  lib/          money formatting, pricing, validation, order helpers
+  pages/        home, cart, checkout, confirmation, 404
+  types.ts      Product, CartLine, Totals, Order, Address
+```
+
 ## Design
 
-The UI follows the SRTR Figma file. Only the home page and the search bar's Default and Filled states are designed so far.
+The home page, header and search bar follow the SRTR Figma file. The cart and checkout pages follow the team's purchase flow mockup.
+
+## Not included
+
+No backend, auth, inventory reservation or real payment. "Place order" waits 900 ms and writes the order to `sessionStorage`; the comment in `CheckoutPage.tsx` marks the spot for the real request.

@@ -1,0 +1,14 @@
+/* The home page follows the SRTR Figma file, so it uses its type instead of the site default. */
+.page {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: normal;
+}
+
+.status {
+  padding: 0 24px 64px;
+  font-size: 20px;
+  letter-spacing: -1px;
+  color: var(--color-500);
+  text-align: center;
+}

@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import arrowRight from '../assets/icons/arrow-right-card.svg'
-import { formatPrice, type Product } from '../data/catalog'
+import { useCart } from '../cart/CartContext'
+import { formatPrice, toCartProduct, type Product } from '../data/catalog'
 import styles from './ProductCard.module.css'
 
 /** Figma "Product Card": Variant3 (regular price) and Variant4 ("Low Price" sale). */
 export function ProductCard({ product }: { product: Product }) {
+  const { add } = useCart()
   const onSale = product.originalPrice !== undefined
   // Images are hotlinked; if one is gone, leave the area blank as in the design.
   const [imageFailed, setImageFailed] = useState(false)
@@ -45,10 +47,14 @@ export function ProductCard({ product }: { product: Product }) {
             <p className={styles.price}>{formatPrice(product.price)}</p>
           )}
         </div>
-        {/* Arrow is decorative until the product page is designed. */}
-        <span className={styles.arrow} aria-hidden="true">
+        <button
+          type="button"
+          className={styles.arrow}
+          onClick={() => add(toCartProduct(product))}
+          aria-label={`Add ${product.name} to cart`}
+        >
           <img src={arrowRight} width={24} height={24} alt="" />
-        </span>
+        </button>
       </div>
     </article>
   )

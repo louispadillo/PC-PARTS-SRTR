@@ -2,6 +2,7 @@
  * Client for the static catalog generated from the PCPartPicker Parts Dataset
  * by scripts/build-catalog.mjs. Most prices are pretend values from that script.
  */
+import type { Product as CartProduct } from '../types'
 
 export type CategoryId =
   | 'cpu'
@@ -115,3 +116,34 @@ export function filterProducts(products: Product[], filters: ProductFilters): Pr
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 export const formatPrice = (value: number) => usd.format(value)
+
+/** Same labels as scripts/build-catalog.mjs writes to categories.json. */
+export const CATEGORY_LABELS: Record<CategoryId, string> = {
+  cpu: 'Processing Units',
+  gpu: 'Graphics Cards',
+  motherboard: 'Motherboards',
+  memory: 'Memory',
+  storage: 'Storage',
+  'power-supplies': 'Power Supplies',
+  cooling: 'Cooling',
+  cases: 'Computer Cases',
+}
+
+/** The dataset has no stock levels, so every part allows this many per order. */
+export const DEFAULT_STOCK = 10
+
+/** Converts a catalog product to the shape the cart, checkout and orders use. */
+export function toCartProduct(product: Product): CartProduct {
+  return {
+    id: product.id,
+    name: product.name,
+    brand: product.brand,
+    category: CATEGORY_LABELS[product.category],
+    priceCents: Math.round(product.price * 100),
+    stock: DEFAULT_STOCK,
+    imageUrl: product.image,
+    compareAtCents:
+      product.originalPrice !== undefined ? Math.round(product.originalPrice * 100) : undefined,
+    badge: product.originalPrice !== undefined ? 'Low Price' : undefined,
+  }
+}

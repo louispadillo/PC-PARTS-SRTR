@@ -4,6 +4,9 @@
   align-items: center;
   gap: 24px;
   padding: 64px 64px 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: normal;
 }
 
 /* The logo is three stacked "SRTR" layers: magenta 0.5px below, green 0.5px above, black on top. */
@@ -21,11 +24,77 @@
 }
 
 .cart {
+  grid-column: 3;
   justify-self: end;
-  width: 54px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   height: 54px;
+  padding: 0 11px 0 20px;
+  border: 0;
   border-radius: 100px;
   background: var(--srtr-green);
+  color: var(--color-1000);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  transition: filter 150ms ease-out;
+}
+
+.cart:hover {
+  filter: brightness(0.94);
+}
+
+.count {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--color-1000);
+  color: var(--color-0);
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.count[data-empty='true'] {
+  background: rgb(0 0 0 / 12%);
+  color: var(--color-1000);
+}
+
+.checkoutBar {
+  grid-column: 2 / -1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.back:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.secure {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 @media (max-width: 720px) {
@@ -34,9 +103,32 @@
     padding: 32px 24px 12px;
   }
 
+  .cart {
+    grid-column: 2;
+  }
+
   .search {
     grid-column: 1 / -1;
     grid-row: 2;
     max-width: none;
+  }
+
+  .checkoutBar {
+    grid-column: 2;
+    gap: 16px;
+  }
+
+  .secure {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .cartLabel {
+    display: none;
+  }
+
+  .cart {
+    padding-left: 14px;
   }
 }

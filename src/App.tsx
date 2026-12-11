@@ -1,65 +1,41 @@
-import { useEffect, useState } from 'react'
-import { CategoryBar } from './components/CategoryBar'
-import { Header } from './components/Header'
-import { ProductGrid } from './components/ProductGrid'
-import { loadCategories, type Category, type CategoryId } from './data/catalog'
-import { useProducts } from './hooks/useProducts'
+import { useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import styles from './App.module.css'
+import { CartDrawer } from './components/CartDrawer'
+import { Footer } from './components/Footer'
+import { Header } from './components/Header'
+import { CartPage } from './pages/CartPage'
+import { CatalogPage } from './pages/CatalogPage'
+import { CheckoutPage } from './pages/CheckoutPage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { OrderConfirmationPage } from './pages/OrderConfirmationPage'
 
-/** Two rows of five cards, as in the design. */
-const PAGE_SIZE = 10
-
-export default function App() {
-  const [categories, setCategories] = useState<Category[]>([])
-  const [category, setCategory] = useState<CategoryId | null>(null)
-  const [search, setSearch] = useState('')
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+function ScrollToTop() {
+  const { pathname } = useLocation()
 
   useEffect(() => {
-    loadCategories()
-      .then(setCategories)
-      .catch((err: unknown) => console.error(err))
-  }, [])
+    window.scrollTo(0, 0)
+  }, [pathname])
 
-  const { status, products } = useProducts({ category, search })
+  return null
+}
 
-  function applySearch(query: string) {
-    setSearch(query)
-    setVisibleCount(PAGE_SIZE)
-  }
-
-  function selectCategory(id: CategoryId | null) {
-    setCategory(id)
-    setVisibleCount(PAGE_SIZE)
-  }
-
-  function goHome() {
-    applySearch('')
-    selectCategory(null)
-  }
-
+export default function App() {
   return (
     <>
-      <Header query={search} onSearch={applySearch} onHome={goHome} />
-      <main>
-        <CategoryBar categories={categories} selected={category} onSelect={selectCategory} />
-        {status === 'loading' && <p className={styles.status}>Loading products…</p>}
-        {status === 'error' && (
-          <p className={styles.status} role="alert">
-            Products could not be loaded. Please refresh the page.
-          </p>
-        )}
-        {status === 'ready' && products.length === 0 && (
-          <p className={styles.status}>
-            No results{search ? ` for “${search}”` : ''}.
-          </p>
-        )}
-        <ProductGrid
-          products={products}
-          visibleCount={visibleCount}
-          onShowMore={() => setVisibleCount((n) => n + PAGE_SIZE)}
-        />
+      <ScrollToTop />
+      <Header />
+      <CartDrawer />
+      <main className={styles.main}>
+        <Routes>
+          <Route path="/" element={<CatalogPage />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/order/:orderId" element={<OrderConfirmationPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
+      <Footer />
     </>
   )
 }
