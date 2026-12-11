@@ -1,0 +1,35 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+  padding: 0 24px 64px;
+}
+
+/* Up to five 300px cards per row (1548px), as in the design. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 300px);
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 1548px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.showMore {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 54px;
+  padding: 8px 12px 8px 16px;
+  border: 1px solid var(--color-1000);
+  border-radius: 100px;
+  background: none;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: -1px;
+}

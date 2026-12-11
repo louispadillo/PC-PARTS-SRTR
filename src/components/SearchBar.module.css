@@ -1,0 +1,164 @@
+/* Reserves the closed bar's 54px in the layout; the open dropdown overlays the page below. */
+.anchor {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 54px;
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  background: var(--srtr-gray);
+  border: 1px solid var(--color-400);
+  /* 27px is a full pill at 54px tall; animating to 24px keeps the corners smooth. */
+  border-radius: 27px;
+  transition:
+    border-radius 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+/* Selected (focused) and Dropdown variants lift off the page. */
+.bar:focus-within {
+  box-shadow: 0 0 10px rgb(0 0 0 / 10%);
+}
+
+.filled {
+  border-color: var(--color-1000);
+}
+
+.open {
+  border-radius: 24px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 36px;
+  padding-left: 8px;
+}
+
+.field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 100%;
+  cursor: text;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.64px;
+  color: var(--color-1000);
+}
+
+.input::placeholder {
+  color: var(--color-500);
+  opacity: 1;
+}
+
+/* Hide the browser's own clear button; the design has none. */
+.input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.clear {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 100px;
+  background: var(--srtr-green);
+}
+
+/* Opens downward by animating the row track from 0 to the list's natural height. */
+.dropdown {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms ease-out;
+}
+
+.open .dropdown {
+  grid-template-rows: 1fr;
+}
+
+.dropdownInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 24px 0 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: -0.64px;
+  color: var(--color-800);
+  cursor: pointer;
+}
+
+.active {
+  background: var(--srtr-green);
+}
+
+.optionName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionCategory {
+  flex-shrink: 0;
+  color: var(--color-400);
+  white-space: nowrap;
+}
+
+.active .optionCategory {
+  color: var(--color-800);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .dropdown {
+    transition: none;
+  }
+}

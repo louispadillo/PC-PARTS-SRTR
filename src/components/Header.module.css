@@ -1,0 +1,42 @@
+.header {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 600px) 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 64px 64px 12px;
+}
+
+/* The logo is three stacked "SRTR" layers: magenta 0.5px below, green 0.5px above, black on top. */
+.logo {
+  justify-self: start;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: normal;
+  letter-spacing: -4.48px;
+  color: var(--color-1000);
+  text-decoration: none;
+  text-shadow:
+    0 0.5px 0 var(--srtr-magenta),
+    0 -0.5px 0 var(--srtr-green);
+}
+
+.cart {
+  justify-self: end;
+  width: 54px;
+  height: 54px;
+  border-radius: 100px;
+  background: var(--srtr-green);
+}
+
+@media (max-width: 720px) {
+  .header {
+    grid-template-columns: auto auto;
+    padding: 32px 24px 12px;
+  }
+
+  .search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+  }
+}
