@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useCart } from '../cart/CartContext'
+import { BuilderLink } from './BuilderLink'
 import styles from './Header.module.css'
 import { BagIcon, ChevronLeftIcon, LockIcon } from './icons'
 
@@ -34,6 +35,8 @@ export function Header() {
                 Graphics cards
               </Link>
             </nav>
+
+            <BuilderLink />
 
             <button
               type="button"

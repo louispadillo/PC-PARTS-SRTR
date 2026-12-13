@@ -4,6 +4,7 @@ import styles from './App.module.css'
 import { CartDrawer } from './components/CartDrawer'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import { BuilderPage } from './pages/BuilderPage'
 import { CartPage } from './pages/CartPage'
 import { CatalogPage } from './pages/CatalogPage'
 import { CheckoutPage } from './pages/CheckoutPage'
@@ -29,6 +30,7 @@ export default function App() {
       <main className={styles.main}>
         <Routes>
           <Route path="/" element={<CatalogPage />} />
+          <Route path="/build" element={<BuilderPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/order/:orderId" element={<OrderConfirmationPage />} />
