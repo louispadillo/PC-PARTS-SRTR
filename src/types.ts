@@ -1,15 +1,16 @@
+/**
+ * Shared types for products, cart lines, totals, promo codes, addresses and
+ * orders. All prices are integer cents.
+ */
+
 export interface Product {
   id: string
   name: string
   brand: string
-  /** Display label used by the catalog filters, e.g. "Graphics Cards". */
   category: string
-  /** Unit price in cents. Integer math keeps the totals honest. */
   priceCents: number
-  /** Units available. Quantity in the cart is capped at this number. */
   stock: number
   imageUrl?: string
-  /** Original price, when the item is discounted. */
   compareAtCents?: number
   badge?: string
 }
@@ -28,7 +29,6 @@ export interface Totals {
   discountCents: number
   shippingCents: number
   totalCents: number
-  /** Cents still missing to reach free shipping. 0 when it is already free. */
   freeShippingGapCents: number
   promo: Promo | null
 }
@@ -37,7 +37,6 @@ export interface Promo {
   code: string
   label: string
   kind: 'percent' | 'free_shipping'
-  /** 0.1 means 10% off. Ignored for free shipping codes. */
   amount: number
 }
 

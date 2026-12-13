@@ -1,0 +1,13 @@
+/* The logo is three stacked "SRTR" layers: magenta 0.5px below, green 0.5px above, black on top. */
+.logo {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: normal;
+  letter-spacing: -4.48px;
+  color: var(--color-1000);
+  text-decoration: none;
+  text-shadow:
+    0 0.5px 0 var(--srtr-magenta),
+    0 -0.5px 0 var(--srtr-green);
+}

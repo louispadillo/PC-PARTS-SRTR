@@ -1,5 +1,6 @@
 /* The home page follows the SRTR Figma file, so it uses its type instead of the site default. */
 .page {
+  padding-bottom: 66px; /* with the grid's 64px = the 130px above the footer in the Figma */
   font-family: var(--font-display);
   font-weight: 500;
   line-height: normal;

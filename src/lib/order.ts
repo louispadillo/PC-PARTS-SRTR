@@ -1,3 +1,9 @@
+/**
+ * Order helpers: ids, the delivery window, and saving the last order to
+ * sessionStorage so the confirmation page survives a refresh. Nothing is sent
+ * anywhere.
+ */
+
 import type { Order } from '../types'
 
 const ORDER_KEY = 'srtr.lastOrder.v1'
@@ -29,15 +35,10 @@ export function deliveryWindow(placedAt: string): { from: Date; to: Date } {
   return { from: addBusinessDays(placed, 2), to: addBusinessDays(placed, 5) }
 }
 
-/**
- * The confirmation page reads the order back from sessionStorage, so a refresh
- * doesn't lose the receipt. Nothing is sent anywhere.
- */
 export function saveOrder(order: Order): void {
   try {
     sessionStorage.setItem(ORDER_KEY, JSON.stringify(order))
   } catch {
-    // Private mode or storage disabled. The route still works on the first render.
   }
 }
 

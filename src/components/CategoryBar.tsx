@@ -1,3 +1,8 @@
+/**
+ * Row of category tiles above the product grid. "All" is selected when no
+ * category is chosen, and clicking the selected category again clears it.
+ */
+
 import type { Category, CategoryId } from '../data/catalog'
 import all from '../assets/categories/all.png'
 import cases from '../assets/categories/cases.png'
@@ -10,7 +15,6 @@ import powerSupplies from '../assets/categories/power-supplies.png'
 import storage from '../assets/categories/storage.png'
 import styles from './CategoryBar.module.css'
 
-/** Icon per category, at the size it has in the Figma (inside a 101×100 slot). */
 const ICONS: Record<CategoryId, { src: string; size: number }> = {
   cpu: { src: cpu, size: 80 },
   gpu: { src: gpu, size: 100 },
@@ -25,16 +29,13 @@ const ICONS: Record<CategoryId, { src: string; size: number }> = {
 interface CategoryBarProps {
   categories: Category[]
   selected: CategoryId | null
-  /** Called with null when the selected category is clicked again. */
   onSelect: (id: CategoryId | null) => void
 }
 
-/** Figma "Categories": Default and Selected (green tile) variants. */
 export function CategoryBar({ categories, selected, onSelect }: CategoryBarProps) {
   return (
     <nav aria-label="Categories">
       <ul className={styles.list}>
-        {/* "All" is the selected tile whenever no category is chosen. */}
         <li>
           <button
             type="button"

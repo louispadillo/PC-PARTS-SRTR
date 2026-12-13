@@ -1,26 +1,35 @@
+/*
+ * The Figma header frame is 130px tall with 32px above and 12px below, and the
+ * logo, search and cart centered in what is left.
+ */
 .header {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 600px) 1fr;
+  grid-template-columns: 1fr minmax(0, 852px) 1fr;
   align-items: center;
   gap: 24px;
-  padding: 64px 64px 12px;
+  min-height: 130px;
+  padding: 32px 64px 12px;
   font-family: var(--font-display);
   font-weight: 500;
   line-height: normal;
 }
 
-/* The logo is three stacked "SRTR" layers: magenta 0.5px below, green 0.5px above, black on top. */
 .logo {
   justify-self: start;
-  font-size: 32px;
-  font-weight: 900;
-  line-height: normal;
-  letter-spacing: -4.48px;
-  color: var(--color-1000);
-  text-decoration: none;
-  text-shadow:
-    0 0.5px 0 var(--srtr-magenta),
-    0 -0.5px 0 var(--srtr-green);
+}
+
+/* Figma "Frame 84": the 600px search bar and the 240px sort dropdown, 12px apart, centered together. */
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.search {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .actions {
@@ -32,19 +41,27 @@
 }
 
 .cart {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   height: 54px;
-  padding: 0 11px 0 20px;
+  padding: 0 12px;
   border: 0;
   border-radius: 100px;
   background: var(--srtr-green);
   color: var(--color-1000);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.8px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -1px;
   transition: filter 150ms ease-out;
+}
+
+/* Figma "Frame 19": cart icon and label, then the item count circle. */
+.cartLabelGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .cart:hover {
@@ -54,78 +71,67 @@
 .count {
   display: grid;
   place-items: center;
-  min-width: 32px;
-  height: 32px;
+  min-width: 36px;
+  height: 36px;
   padding: 0 8px;
-  border-radius: 999px;
+  border-radius: 100px;
   background: var(--color-1000);
   color: var(--color-0);
   font-size: 14px;
-  letter-spacing: 0;
+  font-weight: 500;
+  letter-spacing: -0.7px;
   line-height: 1;
 }
 
-.count[data-empty='true'] {
-  background: rgb(0 0 0 / 12%);
-  color: var(--color-1000);
-}
-
-.checkoutBar {
-  grid-column: 2 / -1;
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 26px;
-}
-
+/* Checkout: Figma "Back to Home". */
 .back {
+  grid-column: 3;
+  justify-self: end;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 15px;
-  color: var(--ink-soft);
+  gap: 12px;
+  font-size: 16px;
+  letter-spacing: -0.8px;
+  white-space: nowrap;
+  color: var(--color-860);
 }
 
 .back:hover {
-  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.secure {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
+@media (max-width: 1100px) {
+  .header {
+    grid-template-columns: auto auto;
+  }
+
+  .actions,
+  .back {
+    grid-column: 2;
+  }
+
+  .center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }
 
 @media (max-width: 720px) {
   .header {
-    grid-template-columns: auto auto;
+    min-height: 0;
     padding: 32px 24px 12px;
   }
 
-  .actions {
-    grid-column: 2;
+  .center {
+    flex-wrap: wrap;
   }
 
-  .search {
-    grid-column: 1 / -1;
-    grid-row: 2;
+  .center > .search,
+  .center > .sort {
+    flex: 1 1 100%;
+    width: 100%;
     max-width: none;
-  }
-
-  .checkoutBar {
-    grid-column: 2;
-    gap: 16px;
-  }
-
-  .secure {
-    display: none;
   }
 }
 
@@ -136,5 +142,9 @@
 
   .cart {
     padding-left: 14px;
+  }
+
+  .cartLabelGroup {
+    gap: 0;
   }
 }

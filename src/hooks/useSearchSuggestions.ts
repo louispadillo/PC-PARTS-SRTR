@@ -1,3 +1,8 @@
+/**
+ * Live search-as-you-type suggestions from the whole catalog, which is loaded
+ * on first use.
+ */
+
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import {
   loadAllProducts,
@@ -17,7 +22,6 @@ interface Catalog {
   labels: Map<CategoryId, string>
 }
 
-/** Live search-as-you-type matches from the whole catalog, loaded on first use. */
 export function useSearchSuggestions(query: string, limit: number): Suggestion[] {
   const [catalog, setCatalog] = useState<Catalog | null>(null)
   const wanted = query.trim() !== ''
@@ -35,7 +39,6 @@ export function useSearchSuggestions(query: string, limit: number): Suggestion[]
     }
   }, [wanted, catalog])
 
-  // Keep typing responsive while the (cheap but not free) scan catches up.
   const deferredQuery = useDeferredValue(query)
 
   return useMemo(() => {

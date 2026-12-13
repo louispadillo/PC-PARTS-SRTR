@@ -1,7 +1,7 @@
 /**
  * Parts offered by the PC builder: five graphics cards from the shop catalog
  * (same ids and prices, so the cart treats them as one) plus the dataset rows,
- * converted from EUR. The dataset has no cooler mounting or height, no case
+ * converted from EUR. Every part id is its shop catalog id. The dataset has no cooler mounting or height, no case
  * clearances and no graphics card power, so those tables were entered by hand
  * and are approximate. Dataset stock is a sample value.
  */
@@ -203,7 +203,7 @@ const datasetParts: BuilderPart[] = DATASET_PARTS.map((row) => {
     summary,
     specs,
     product: {
-      id: `ds-${row.sourceId}`,
+      id: row.sourceId,
       name,
       brand: row.brand,
       category: CATEGORY[row.slot],

@@ -1,241 +1,276 @@
+/*
+ * Same look as checkout: a 1527px column, Satoshi, white cards with 30px
+ * corners and a soft shadow. The build actions are 54px pills; Choose and
+ * Change are plain text that underlines on hover.
+ */
 .page {
-  padding: 40px 0 88px;
+  width: min(1527px, 100% - 48px);
+  margin-inline: auto;
+  padding: 94.5px 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: normal;
 }
 
 .head {
-  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
 }
 
 .title {
-  margin-top: 10px;
-  font-size: clamp(34px, 4.4vw, 50px);
-  letter-spacing: -0.045em;
-  line-height: 1;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -2.4px;
+  color: var(--color-1000);
 }
 
 .lead {
-  margin-top: 12px;
-  max-width: 52ch;
-  font-size: 14.5px;
-  color: var(--muted);
+  font-size: 20px;
+  letter-spacing: -1px;
+  color: var(--color-800);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 32px;
   align-items: start;
 }
 
 .slots {
   display: grid;
-  gap: 12px;
+  gap: 16px;
 }
 
-.slot {
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--surface);
+.slot,
+.aside {
+  border-radius: 30px;
+  background: var(--color-0);
+  box-shadow: 0 0 10px rgb(0 0 0 / 10%);
 }
 
 .slot[data-flagged] {
-  border-color: var(--warn);
+  box-shadow: 0 0 0 2px var(--srtr-orange);
 }
 
 .slotHead {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
-  padding: 18px 22px;
+  padding: 24px 32px;
   border: 0;
-  border-radius: 20px;
+  border-radius: 30px;
   background: none;
   text-align: left;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 24px;
 }
 
 .step {
   display: grid;
   place-items: center;
   flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #e7e9ec;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
+  width: 36px;
+  height: 36px;
+  border-radius: 100px;
+  background: var(--color-1000);
+  color: var(--color-0);
+  font-size: 14px;
 }
 
 .step[data-done] {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--srtr-green);
+  color: var(--color-1000);
 }
 
 .slotText {
   display: grid;
   flex: 1;
+  gap: 4px;
   min-width: 0;
 }
 
 .slotLabel {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 14px;
+  letter-spacing: -0.56px;
+  color: var(--color-600);
 }
 
 .slotPick {
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.4;
-  color: var(--muted);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  color: var(--color-1000);
 }
 
 .price {
   flex: none;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.64px;
+  color: var(--color-1000);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .action {
   flex: none;
-  min-width: 52px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0;
+  min-width: 56px;
+  font-size: 16px;
+  letter-spacing: -0.8px;
   text-align: right;
-  color: var(--ink-soft);
+  color: var(--color-1000);
 }
 
 .slotHead:hover .action {
-  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
+.remove {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  margin-top: 16px;
+  padding: 0 16px;
+  border: 1px solid var(--color-1000);
+  border-radius: 100px;
+  background: none;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+  color: var(--color-1000);
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+.remove:hover {
+  background: var(--color-1000);
+  color: var(--color-0);
+}
+
 .panel {
-  padding: 0 14px 16px;
+  padding: 0 24px 24px;
 }
 
 .options {
   display: grid;
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
   padding: 0;
   list-style: none;
 }
 
 .option {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
   width: 100%;
-  padding: 13px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface-sunken);
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--color-200);
+  border-radius: 20px;
+  background: var(--color-0);
   text-align: left;
-  transition: border-color 0.15s var(--ease);
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
 }
 
 .option:hover {
-  border-color: var(--ink);
+  border-color: var(--color-1000);
+  background: var(--srtr-gray);
 }
 
 .option[aria-pressed='true'] {
-  border-color: var(--ink);
-  background: var(--accent-soft);
+  border-color: var(--color-1000);
+  background: var(--srtr-green);
 }
 
 .optionText {
   display: grid;
-  gap: 3px;
+  gap: 4px;
   min-width: 0;
 }
 
 .optionName {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.35;
+  font-size: 16px;
+  letter-spacing: -0.64px;
+  color: var(--color-800);
 }
 
 .optionSpecs {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: -0.56px;
+  color: var(--color-600);
+}
+
+.option[aria-pressed='true'] .optionSpecs {
+  color: var(--color-800);
 }
 
 .warning {
-  font-size: 11.5px;
-  color: var(--danger);
-}
-
-.remove {
-  margin: 12px 8px 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.remove:hover {
-  color: var(--ink);
+  font-size: 14px;
+  letter-spacing: -0.56px;
+  color: var(--srtr-orange);
 }
 
 .aside {
   position: sticky;
-  top: 100px;
+  top: 24px;
   display: grid;
-  gap: 14px;
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  gap: 16px;
+  padding: 32px;
 }
 
 .summaryTitle {
-  font-size: 16px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.8px;
+  color: var(--color-1000);
 }
 
 .rows {
   display: grid;
-  gap: 10px;
+  gap: 12px;
+  margin: 8px 0 0;
 }
 
 .rows > div {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 13.5px;
+  font-size: 16px;
+  letter-spacing: -0.64px;
 }
 
 .rows dt {
-  color: var(--muted);
+  color: var(--color-600);
 }
 
 .rows dd {
+  margin: 0;
   font-variant-numeric: tabular-nums;
+  color: var(--color-1000);
 }
 
 .issues {
   display: grid;
-  gap: 6px;
-  padding: 12px 14px;
-  border: 1px solid var(--warn);
-  border-radius: 10px;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--danger);
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--srtr-orange);
+  border-radius: 20px;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -0.56px;
+  color: var(--srtr-orange);
   list-style: none;
 }
 
@@ -243,12 +278,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: #06603a;
+  padding: 12px 16px;
+  border-radius: 100px;
+  background: var(--srtr-green);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.56px;
+  color: var(--color-1000);
 }
 
 .total {
@@ -256,27 +292,82 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  font-weight: 500;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-200);
+  font-size: 16px;
+  letter-spacing: -0.64px;
+  color: var(--color-800);
 }
 
 .total strong {
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1.4px;
+  color: var(--color-1000);
   font-variant-numeric: tabular-nums;
 }
 
+/* The 54px pill, as on the order page. */
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 54px;
+  padding: 8px 24px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  color: var(--color-1000);
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+.primary {
+  background: var(--srtr-green);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--color-1000);
+  color: var(--srtr-green);
+}
+
+.ghost {
+  background: none;
+  border-color: var(--color-1000);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--color-1000);
+  color: var(--color-0);
+}
+
+.primary:disabled,
+.ghost:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .note {
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -0.56px;
+  color: var(--color-600);
   text-align: center;
 }
 
-@media (max-width: 980px) {
+@media (min-width: 1041px) and (max-width: 1200px) {
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1040px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -286,22 +377,50 @@
   }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 640px) {
   .page {
-    padding-top: 28px;
+    padding: 32px 0 48px;
+  }
+
+  .title {
+    font-size: 36px;
+    letter-spacing: -1.8px;
+  }
+
+  .lead {
+    font-size: 16px;
+    letter-spacing: -0.8px;
   }
 
   .slotHead {
-    gap: 10px;
-    padding: 16px;
+    gap: 12px;
+    padding: 20px 16px;
   }
 
   .slotHead .price {
     display: none;
   }
 
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel {
+    padding: 0 12px 16px;
+  }
+
   .option {
+    gap: 12px;
     padding: 12px;
-    gap: 10px;
+  }
+
+  .aside {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .options {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

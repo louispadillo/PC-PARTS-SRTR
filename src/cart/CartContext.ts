@@ -1,3 +1,7 @@
+/**
+ * Cart context and the useCart hook.
+ */
+
 import { createContext, useContext } from 'react'
 import type { Product, Totals, CartLineWithProduct } from '../types'
 

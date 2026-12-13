@@ -1,17 +1,37 @@
 /**
  * PC builder page: pick one part per slot, see fit warnings, power and total,
- * then add the whole build to the cart. The build is kept in localStorage.
+ * then add the whole build to the cart. Parts go into the cart as their shop
+ * catalog entries, so they match the same part added from the shop. The build
+ * is kept in localStorage.
  */
 
 import { useEffect, useState } from 'react'
 import { useCart } from '../cart/CartContext'
 import { CheckIcon } from '../components/icons'
 import { SLOTS, builderParts, type BuilderPart, type SlotId } from '../data/builderParts'
+import { loadCategory, toCartProduct, type CategoryId } from '../data/catalog'
 import { checkBuild, estimatedWatts, type Build } from '../lib/compatibility'
 import { formatMoney } from '../lib/format'
 import styles from './BuilderPage.module.css'
 
 const BUILD_KEY = 'srtr.build.v1'
+
+const CATALOG_CATEGORY: Record<SlotId, CategoryId> = {
+  cpu: 'cpu',
+  motherboard: 'motherboard',
+  cooler: 'cooling',
+  memory: 'memory',
+  gpu: 'gpu',
+  storage: 'storage',
+  psu: 'power-supplies',
+  case: 'cases',
+}
+
+async function toShopProduct({ slot, product }: BuilderPart) {
+  const list = await loadCategory(CATALOG_CATEGORY[slot]).catch(() => [])
+  const match = list.find((entry) => entry.id === product.id)
+  return match ? toCartProduct(match) : product
+}
 
 function readBuild(): Build {
   try {
@@ -41,6 +61,7 @@ export function BuilderPage() {
   const { add } = useCart()
   const [build, setBuild] = useState<Build>(readBuild)
   const [openSlot, setOpenSlot] = useState<SlotId | null>('cpu')
+  const [adding, setAdding] = useState(false)
 
   useEffect(() => {
     writeBuild(build)
@@ -66,6 +87,13 @@ export function BuilderPage() {
     })
   }
 
+  async function addBuild() {
+    setAdding(true)
+    const parts = await Promise.all(chosen.map(toShopProduct))
+    parts.forEach((part) => add(part))
+    setAdding(false)
+  }
+
   function removePart(slot: SlotId) {
     setBuild((current) => {
       const next = { ...current }
@@ -75,9 +103,8 @@ export function BuilderPage() {
   }
 
   return (
-    <div className={`container ${styles.page}`}>
+    <div className={styles.page}>
       <header className={styles.head}>
-        <p className="eyebrow">PC builder</p>
         <h1 className={styles.title}>Build your PC</h1>
         <p className={styles.lead}>
           Pick the parts one at a time. We flag common fit problems as you go.
@@ -93,33 +120,37 @@ export function BuilderPage() {
             const options = builderParts.filter((part) => part.slot === id)
 
             return (
-              <section key={id} className={styles.slot} data-flagged={flagged || undefined}>
-                <h2>
-                  <button
-                    type="button"
-                    id={`slot-${id}`}
-                    className={styles.slotHead}
-                    aria-expanded={open}
-                    aria-controls={`options-${id}`}
-                    onClick={() => setOpenSlot(open ? null : id)}
-                  >
-                    <span className={styles.step} data-done={Boolean(selected) || undefined}>
-                      {selected ? <CheckIcon size={12} strokeWidth={2.6} /> : index + 1}
-                    </span>
-                    <span className={styles.slotText}>
-                      <span className={styles.slotLabel}>{label}</span>
-                      <span className={styles.slotPick}>
-                        {selected ? selected.product.name : 'Not chosen'}
+                <section
+                  key={id}
+                  className={styles.slot}
+                  data-flagged={flagged || undefined}
+                >
+                  <h2>
+                    <button
+                      type="button"
+                      id={`slot-${id}`}
+                      className={styles.slotHead}
+                      aria-expanded={open}
+                      aria-controls={`options-${id}`}
+                      onClick={() => setOpenSlot(open ? null : id)}
+                    >
+                      <span className={styles.step} data-done={Boolean(selected) || undefined}>
+                        {selected ? <CheckIcon size={12} strokeWidth={2.6} /> : index + 1}
                       </span>
-                    </span>
-                    {selected && (
-                      <span className={styles.price}>{formatMoney(selected.product.priceCents)}</span>
-                    )}
-                    <span className={styles.action}>
-                      {open ? 'Close' : selected ? 'Change' : 'Choose'}
-                    </span>
-                  </button>
-                </h2>
+                      <span className={styles.slotText}>
+                        <span className={styles.slotLabel}>{label}</span>
+                        <span className={styles.slotPick}>
+                          {selected ? selected.product.name : 'Not chosen'}
+                        </span>
+                      </span>
+                      {selected && (
+                        <span className={styles.price}>{formatMoney(selected.product.priceCents)}</span>
+                      )}
+                      <span className={styles.action}>
+                        {open ? 'Close' : selected ? 'Change' : 'Choose'}
+                      </span>
+                    </button>
+                  </h2>
 
                 {open && (
                   <div className={styles.panel} id={`options-${id}`}>
@@ -160,7 +191,7 @@ export function BuilderPage() {
                     )}
                   </div>
                 )}
-              </section>
+                </section>
             )
           })}
         </div>
@@ -205,15 +236,15 @@ export function BuilderPage() {
 
           <button
             type="button"
-            className="btn btn--primary btn--lg btn--block"
-            disabled={chosen.length === 0 || issues.length > 0}
-            onClick={() => chosen.forEach((part) => add(part.product))}
+            className={styles.primary}
+            disabled={adding || chosen.length === 0 || issues.length > 0}
+            onClick={addBuild}
           >
             Add build to cart
           </button>
           <button
             type="button"
-            className="btn btn--ghost btn--sm btn--block"
+            className={styles.ghost}
             disabled={chosen.length === 0}
             onClick={() => {
               setBuild({})

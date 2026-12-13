@@ -1,14 +1,17 @@
+/**
+ * Product card with image, name and price, a percentage-off badge and
+ * the original price for sale items, and a button that adds the part to the cart.
+ */
+
 import { useState } from 'react'
 import arrowRight from '../assets/icons/arrow-right-card.svg'
 import { useCart } from '../cart/CartContext'
-import { formatPrice, toCartProduct, type Product } from '../data/catalog'
+import { discount, formatPrice, toCartProduct, type Product } from '../data/catalog'
 import styles from './ProductCard.module.css'
 
-/** Figma "Product Card": Variant3 (regular price) and Variant4 ("Low Price" sale). */
 export function ProductCard({ product }: { product: Product }) {
   const { add } = useCart()
   const onSale = product.originalPrice !== undefined
-  // Images are hotlinked; if one is gone, leave the area blank as in the design.
   const [imageFailed, setImageFailed] = useState(false)
 
   return (
@@ -25,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
             onError={() => setImageFailed(true)}
           />
         )}
-        {onSale && <span className={styles.badge}>Low Price</span>}
+        {onSale && <span className={styles.badge}>-{Math.round(discount(product) * 100)}% off</span>}
       </div>
       <div className={styles.footer}>
         <div className={styles.info}>

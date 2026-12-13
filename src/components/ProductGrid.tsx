@@ -1,3 +1,7 @@
+/**
+ * Grid of product cards with the "Show more results" button.
+ */
+
 import caretDown from '../assets/icons/caret-down.svg'
 import type { Product } from '../data/catalog'
 import { ProductCard } from './ProductCard'
@@ -9,7 +13,6 @@ interface ProductGridProps {
   onShowMore: () => void
 }
 
-/** Figma "Product Cards" grid plus the "Show more results" button. */
 export function ProductGrid({ products, visibleCount, onShowMore }: ProductGridProps) {
   const visible = products.slice(0, visibleCount)
 
@@ -25,7 +28,7 @@ export function ProductGrid({ products, visibleCount, onShowMore }: ProductGridP
       {products.length > visibleCount && (
         <button type="button" className={styles.showMore} onClick={onShowMore}>
           Show more results
-          <img src={caretDown} width={24} height={24} alt="" />
+          <img src={caretDown} width={20} height={20} alt="" />
         </button>
       )}
     </section>

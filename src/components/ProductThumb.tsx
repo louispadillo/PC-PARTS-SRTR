@@ -1,3 +1,9 @@
+/**
+ * Square product picture that fills a positioned parent. Uses the product
+ * photo when there is one, a line sketch for graphics cards and a hatched
+ * brand tile for anything else.
+ */
+
 import type { Product } from '../types'
 import styles from './ProductThumb.module.css'
 
@@ -38,10 +44,6 @@ function CardSketch() {
   )
 }
 
-/**
- * Fills a positioned parent. Uses the product photo when there is one, a line
- * sketch for graphics cards, and a hatched brand tile for anything else.
- */
 export function ProductThumb({ product }: { product: ThumbProduct }) {
   const isGraphicsCard = /graphics/i.test(product.category)
 

@@ -1,3 +1,8 @@
+/**
+ * Cart state provider: lines, totals, promo code, quantity changes and whether
+ * the sidebar is open. The cart is saved to localStorage.
+ */
+
 import { useCallback, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react'
 import { computeTotals, findPromo } from '../lib/pricing'
 import type { CartLineWithProduct, Product } from '../types'

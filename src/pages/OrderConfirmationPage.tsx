@@ -1,3 +1,9 @@
+/**
+ * Order confirmation page: delivery address, estimated arrival, payment and
+ * the receipt. The order is read back from sessionStorage, so it only exists
+ * in the tab where it was placed.
+ */
+
 import { Link, useParams } from 'react-router-dom'
 import { ProductThumb } from '../components/ProductThumb'
 import { CheckIcon } from '../components/icons'
@@ -11,15 +17,15 @@ export function OrderConfirmationPage() {
 
   if (!order) {
     return (
-      <div className={`container ${styles.page}`}>
+      <div className={styles.page}>
         <div className={styles.missing}>
-          <p className="eyebrow">Order not found</p>
+          <p className={styles.eyebrow}>Order not found</p>
           <h1 className={styles.title}>We couldn't find that order</h1>
           <p className={styles.lead}>
             Receipts are kept in the tab where the order was placed. If you closed it, the
             cart is still saved, but the confirmation is gone.
           </p>
-          <Link to="/" className="btn btn--primary">
+          <Link to="/" className={styles.primary}>
             Back to the catalog
           </Link>
         </div>
@@ -31,12 +37,12 @@ export function OrderConfirmationPage() {
   const itemCount = order.items.reduce((total, item) => total + item.quantity, 0)
 
   return (
-    <div className={`container ${styles.page}`}>
+    <div className={styles.page}>
       <header className={styles.head}>
         <span className={styles.badge}>
           <CheckIcon size={24} strokeWidth={2.2} />
         </span>
-        <p className="eyebrow">Order {order.id}</p>
+        <p className={styles.eyebrow}>Order {order.id}</p>
         <h1 className={styles.title}>Thanks, {firstName(order.address.fullName)}.</h1>
         <p className={styles.lead}>
           Your order is confirmed. Tracking goes to <strong>{order.email}</strong> once it
@@ -129,10 +135,10 @@ export function OrderConfirmationPage() {
       </section>
 
       <div className={styles.actions}>
-        <Link to="/" className="btn btn--primary">
+        <Link to="/" className={styles.primary}>
           Continue shopping
         </Link>
-        <button type="button" className="btn btn--ghost" onClick={() => window.print()}>
+        <button type="button" className={styles.ghost} onClick={() => window.print()}>
           Print receipt
         </button>
       </div>

@@ -1,5 +1,12 @@
+/**
+ * Search bar with live product suggestions. Default (empty), filled (clear
+ * button) and dropdown states, with keyboard navigation through the
+ * suggestions.
+ */
+
 import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import magnifyingGlass from '../assets/icons/magnifying-glass.svg'
+import xGreen from '../assets/icons/cart/x-green.svg'
 import xIcon from '../assets/icons/x.svg'
 import { useSearchSuggestions } from '../hooks/useSearchSuggestions'
 import styles from './SearchBar.module.css'
@@ -7,23 +14,17 @@ import styles from './SearchBar.module.css'
 const MAX_SUGGESTIONS = 5
 
 interface SearchBarProps {
-  /** The search currently applied; the field resets to it when it changes. */
   query: string
   onSearch: (query: string) => void
   className?: string
 }
 
-/**
- * Figma "Search bar": Default (empty), Filled (has text + submit arrow) and
- * Dropdown (live product suggestions while typing).
- */
 export function SearchBar({ query, onSearch, className = '' }: SearchBarProps) {
   const listId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const [draft, setDraft] = useState(query)
   const [appliedQuery, setAppliedQuery] = useState(query)
   const [focused, setFocused] = useState(false)
-  // Closed after picking or submitting; reopens on the next keystroke.
   const [dismissed, setDismissed] = useState(false)
   const [activeIndex, setActiveIndex] = useState(-1)
 
@@ -53,13 +54,11 @@ export function SearchBar({ query, onSearch, className = '' }: SearchBarProps) {
     setDraft(value)
     setDismissed(false)
     setActiveIndex(-1)
-    // Clearing the field clears an applied search.
     if (value.trim() === '' && query !== '') onSearch('')
   }
 
   function handleKeyDown(event: KeyboardEvent) {
     if (event.key === 'Escape') {
-      // Search inputs clear themselves on Escape by default; only close the dropdown.
       event.preventDefault()
       setDismissed(true)
       setActiveIndex(-1)
@@ -68,7 +67,6 @@ export function SearchBar({ query, onSearch, className = '' }: SearchBarProps) {
     if (!open || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return
     event.preventDefault()
     const step = event.key === 'ArrowDown' ? 1 : -1
-    // Wraps through "no row selected" (-1), which submits the typed text.
     setActiveIndex(((active + step + 1 + suggestions.length + 1) % (suggestions.length + 1)) - 1)
   }
 
@@ -111,7 +109,8 @@ export function SearchBar({ query, onSearch, className = '' }: SearchBarProps) {
                 inputRef.current?.focus()
               }}
             >
-              <img src={xIcon} width={20} height={20} alt="" />
+              <img className={styles.clearDefault} src={xIcon} width={20} height={20} alt="" />
+              <img className={styles.clearHover} src={xGreen} width={20} height={20} alt="" />
             </button>
           )}
         </form>
@@ -126,7 +125,6 @@ export function SearchBar({ query, onSearch, className = '' }: SearchBarProps) {
                   role="option"
                   aria-selected={i === active}
                   className={`${styles.option} ${i === active ? styles.active : ''}`}
-                  // Keep focus in the input so the dropdown doesn't close before the click lands.
                   onMouseDown={(e) => e.preventDefault()}
                   onMouseEnter={() => setActiveIndex(i)}
                   onMouseLeave={() => setActiveIndex(-1)}

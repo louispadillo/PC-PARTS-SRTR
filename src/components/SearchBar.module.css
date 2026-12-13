@@ -73,6 +73,11 @@
   color: var(--color-1000);
 }
 
+/* The global :focus-visible ring would draw a box inside the pill; the bar itself shows focus. */
+.input:focus-visible {
+  outline: none;
+}
+
 .input::placeholder {
   color: var(--color-500);
   opacity: 1;
@@ -94,6 +99,30 @@
   border: 0;
   border-radius: 100px;
   background: var(--srtr-green);
+  transition: background-color 150ms ease-out;
+}
+
+/* Figma "Buttons on Hover - Green": black circle with a green X. */
+.clear > img {
+  grid-area: 1 / 1;
+}
+
+.clear {
+  display: grid;
+  place-items: center;
+}
+
+.clear:hover {
+  background: var(--color-1000);
+}
+
+.clearHover,
+.clear:hover .clearDefault {
+  visibility: hidden;
+}
+
+.clear:hover .clearHover {
+  visibility: visible;
 }
 
 /* Opens downward by animating the row track from 0 to the list's natural height. */

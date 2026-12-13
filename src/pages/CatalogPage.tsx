@@ -1,23 +1,34 @@
+/**
+ * Home page: category bar plus the product grid, two rows of five cards at a
+ * time. The search and category live in the URL.
+ */
+
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CategoryBar } from '../components/CategoryBar'
 import { ProductGrid } from '../components/ProductGrid'
-import { CATEGORY_LABELS, loadCategories, type Category, type CategoryId } from '../data/catalog'
+import {
+  CATEGORY_LABELS,
+  loadCategories,
+  parseSort,
+  type Category,
+  type CategoryId,
+  type SortOrder,
+} from '../data/catalog'
 import { useProducts } from '../hooks/useProducts'
 import styles from './CatalogPage.module.css'
 
-/** Two rows of five cards, as in the design. */
 const PAGE_SIZE = 10
 
 function parseCategory(value: string | null): CategoryId | null {
   return value && value in CATEGORY_LABELS ? (value as CategoryId) : null
 }
 
-/** Home page: category bar plus the product grid. Search and category live in the URL. */
 export function CatalogPage() {
   const [params, setParams] = useSearchParams()
   const search = params.get('q') ?? ''
   const category = parseCategory(params.get('category'))
+  const sort = parseSort(params.get('sort'))
   const [categories, setCategories] = useState<Category[]>([])
 
   useEffect(() => {
@@ -37,15 +48,25 @@ export function CatalogPage() {
     <div className={styles.page}>
       <h1 className="visually-hidden">SRTR PC parts</h1>
       <CategoryBar categories={categories} selected={category} onSelect={selectCategory} />
-      {/* Keyed so "show more" starts over whenever the query changes. */}
-      <Results key={`${category ?? ''}|${search}`} category={category} search={search} />
+      <Results
+        key={`${category ?? ''}|${search}|${sort}`}
+        category={category}
+        search={search}
+        sort={sort}
+      />
     </div>
   )
 }
 
-function Results({ category, search }: { category: CategoryId | null; search: string }) {
+interface ResultsProps {
+  category: CategoryId | null
+  search: string
+  sort: SortOrder
+}
+
+function Results({ category, search, sort }: ResultsProps) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
-  const { status, products } = useProducts({ category, search })
+  const { status, products } = useProducts({ category, search, sort })
 
   return (
     <>

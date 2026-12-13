@@ -1,3 +1,7 @@
+/**
+ * Progress bar showing how far the order is from free shipping.
+ */
+
 import { useCart } from '../cart/CartContext'
 import { formatMoney } from '../lib/format'
 import { FREE_SHIPPING_MIN_CENTS } from '../lib/pricing'

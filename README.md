@@ -16,9 +16,8 @@ The first `npm run dev` or `npm run build` downloads the [PCPartPicker Parts Dat
 ## Pages
 
 - **Home** (`/`): category bar, search with live suggestions, and the product grid. The search and category are kept in the URL (`/?q=9070&category=gpu`), so the header search works from every page.
-- **Cart drawer** (`src/components/CartDrawer.tsx`): opens when a product is added. Focus trap, `Esc` to close, scroll lock, and focus goes back to the button that opened it.
-- **Cart page** (`/cart`): quantity stepper, remove, promo code, free shipping progress, totals, checkout button.
-- **Checkout** (`/checkout`): contact, delivery and card fields with formatting and inline validation (email, Luhn, expiry, CVC length, required fields, focus on the first error). An empty cart redirects back to `/cart`.
+- **Cart sidebar** (`src/components/CartDrawer.tsx`): opens when a product is added or the header cart is clicked. Quantity stepper, remove, free shipping progress, subtotal and the checkout button. Focus trap, `Esc` to close, scroll lock, and focus goes back to the button that opened it. There is no separate cart page.
+- **Checkout** (`/checkout`): contact, delivery and card fields with formatting and inline validation (email, Luhn, expiry, CVC length, required fields, focus on the first error). An empty cart redirects to the home page. Promo codes are entered here, next to the order summary. The header swaps the cart for a "Back to Home" link.
 - **Confirmation** (`/order/SR-XXXXXX`): receipt, delivery window in business days, card ending, totals. Survives a refresh in the same tab.
 
 ## Demo values
@@ -77,7 +76,7 @@ src/
 
 ## Design
 
-The home page, header and search bar follow the SRTR Figma file. The cart and checkout pages follow the team's purchase flow mockup.
+The home page, header and search bar follow the SRTR Figma file. The cart sidebar and checkout page follow the Figma too. The checkout form fields keep the purchase flow's original look.
 
 ## Not included
 

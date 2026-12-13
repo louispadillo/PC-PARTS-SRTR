@@ -1,3 +1,7 @@
+/**
+ * Formatting helpers for money, item counts, short dates and first names.
+ */
+
 const money = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',

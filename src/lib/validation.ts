@@ -1,3 +1,8 @@
+/**
+ * Checkout field validation and formatting: required text, email, card number
+ * (Luhn), expiry and security code, and card brand detection.
+ */
+
 export function digitsOnly(value: string): string {
   return value.replace(/\D+/g, '')
 }
@@ -6,7 +11,6 @@ export function isEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(value.trim())
 }
 
-/** Required, and at least two characters so single letters don't pass. */
 export function isFilled(value: string, minLength = 2): boolean {
   return value.trim().length >= minLength
 }

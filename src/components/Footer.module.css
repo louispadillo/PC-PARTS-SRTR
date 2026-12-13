@@ -1,45 +1,42 @@
+/*
+ * Figma "Frame 54". In the 1728px design the content sits 365px in from each
+ * side, so it is a centered 998px column that falls back to 24px gutters.
+ */
 .footer {
-  margin-top: 40px;
-  border-top: 1px solid var(--line);
-}
-
-.inner {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 34px 0 40px;
+  padding: 32px max(24px, calc((100% - 998px) / 2));
+  border-top: 1px solid var(--color-200);
+  font-family: var(--font-display);
+  line-height: normal;
 }
 
 .brand {
   display: flex;
-  align-items: baseline;
-  gap: 18px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
 }
 
-.logo {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.075em;
+/* Higher specificity than Logo.module.css, which sets the header size. */
+.footer .logo {
+  font-size: 24px;
+  letter-spacing: -3.36px;
 }
 
-.brand p {
-  font-size: 12.5px;
-  color: var(--muted);
+.text {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.7px;
+  color: var(--color-500);
 }
 
-.year {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-@media (max-width: 600px) {
-  .inner {
+@media (max-width: 720px) {
+  .footer,
+  .brand {
     flex-direction: column;
     align-items: flex-start;
-    padding: 28px 0 32px;
+    gap: 8px;
   }
 }

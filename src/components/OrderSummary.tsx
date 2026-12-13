@@ -1,3 +1,8 @@
+/**
+ * Checkout order summary: promo code, free shipping progress, subtotal,
+ * discount, shipping and total.
+ */
+
 import type { ReactNode } from 'react'
 import { formatMoney } from '../lib/format'
 import type { Totals } from '../types'

@@ -1,3 +1,7 @@
+/**
+ * Small inline SVG icons used across the site.
+ */
+
 interface IconProps {
   size?: number
   strokeWidth?: number

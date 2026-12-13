@@ -1,3 +1,8 @@
+/**
+ * Labelled text input and select used by the checkout form, with hint, error
+ * and trailing text support.
+ */
+
 import { useId, type InputHTMLAttributes, type ReactNode } from 'react'
 import styles from './Field.module.css'
 

@@ -1,7 +1,12 @@
+/**
+ * Saves the cart to localStorage (key srtr.cart.v2) and restores it, dropping
+ * malformed lines, merging duplicates and clamping quantities to stock.
+ * Version 1 carts only had ids and are ignored.
+ */
+
 import type { CartLineWithProduct, Product } from '../types'
 import { initialCartState, type CartState } from './cartReducer'
 
-// v2: lines carry a product snapshot. v1 carts only had ids and are dropped.
 const STORAGE_KEY = 'srtr.cart.v2'
 
 function isProduct(value: unknown): value is Product {
@@ -20,10 +25,6 @@ function isProduct(value: unknown): value is Product {
   )
 }
 
-/**
- * Restores the cart and re-checks it: malformed lines are dropped, quantities
- * are clamped to stock, duplicates are merged.
- */
 export function readStoredCart(): CartState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
@@ -68,6 +69,5 @@ export function writeStoredCart(state: CartState): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
   } catch {
-    // Storage can be blocked. The cart still works for the current session.
   }
 }

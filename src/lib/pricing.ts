@@ -1,6 +1,11 @@
+/**
+ * Business rules in one place: shipping cost, the free shipping threshold and
+ * promo codes, plus the order totals calculation. Change these without
+ * touching the UI.
+ */
+
 import type { Promo, Totals } from '../types'
 
-/** Business rules, in one place. Change these without touching the UI. */
 export const SHIPPING_FLAT_CENTS = 1299
 export const FREE_SHIPPING_MIN_CENTS = 90000
 

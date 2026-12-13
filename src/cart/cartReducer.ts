@@ -1,10 +1,12 @@
+/**
+ * Cart reducer: add, change quantity, remove, promo code and clear. Each line
+ * keeps a snapshot of its product, because the catalog is loaded on demand and
+ * too big to look products up in.
+ */
+
 import type { CartLineWithProduct, Product } from '../types'
 
 export interface CartState {
-  /**
-   * Each line keeps a snapshot of its product. The catalog is loaded on demand
-   * and too big to keep in memory, so the cart can't look products up by id.
-   */
   lines: CartLineWithProduct[]
   promoCode: string | null
 }

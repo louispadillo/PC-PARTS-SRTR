@@ -31,26 +31,22 @@ const EUR_TO_USD = 1.17
 const SALE_RATE = 0.12
 const FEATURED_COUNT = 480
 
-/** Number at the start of a spec value, e.g. "750 W" -> 750. */
 const num = (value) => {
   const n = parseFloat(String(value ?? '').replace(/,/g, ''))
   return Number.isFinite(n) ? n : undefined
 }
 
-/** "1 TB" / "500 GB" -> gigabytes. */
 const gigabytes = (value) => {
   const n = num(value)
   if (n === undefined) return undefined
   return /tb/i.test(value) ? n * 1000 : n
 }
 
-/** "2 x 16GB" -> 32. */
 const totalModuleGb = (value) => {
   const m = /(\d+)\s*x\s*(\d+)/i.exec(value ?? '')
   return m ? Number(m[1]) * Number(m[2]) : undefined
 }
 
-/** Joins the parts that are present, skipping ones the base name already contains. */
 function describe(base, ...extras) {
   const lower = base.toLowerCase()
   const parts = [base]
@@ -60,10 +56,6 @@ function describe(base, ...extras) {
   return parts.join(' ')
 }
 
-/**
- * Shop categories in display order. `sources` are dataset categories; `name`
- * builds a descriptive product name and `estimate` a fallback USD price.
- */
 const CATEGORIES = [
   {
     id: 'cpu',
@@ -76,7 +68,6 @@ const CATEGORIES = [
     id: 'gpu',
     label: 'Graphics Cards',
     sources: ['video-card'],
-    // Dataset GPU names omit the chip ("Gigabyte GAMING OC"), so insert it after the brand.
     name: (p, s) => {
       const model = p.name.startsWith(p.brand) ? p.name.slice(p.brand.length).trim() : p.name
       return describe([p.brand, s.Chipset, model].filter(Boolean).join(' '), s.Memory, s.Color)
@@ -124,7 +115,6 @@ const CATEGORIES = [
     sources: ['cpu-cooler'],
     name: (p, s) => {
       const radiator = s['Radiator Size']
-      // Skip the size when the name already has it, e.g. "Liquid Freezer III Pro 360".
       const liquid = radiator && (p.name.includes(String(num(radiator))) ? 'Liquid Cooler' : `${radiator} Liquid Cooler`)
       return describe(p.name, liquid, s.Color)
     },
@@ -139,7 +129,6 @@ const CATEGORIES = [
   },
 ]
 
-/** Stable pseudo-random number in [0, 1) for a product id + salt. */
 function hashUnit(id, salt) {
   const hex = createHash('sha1').update(`${salt}:${id}`).digest('hex').slice(0, 8)
   return parseInt(hex, 16) / 0x100000000
@@ -153,11 +142,10 @@ function priceFor(category, part) {
       ? Math.round(part.price_eur * EUR_TO_USD * 100) / 100
       : toPrice(category.estimate(part.specs ?? {}) * (0.8 + hashUnit(part.source_id, 'price') * 0.45))
   if (hashUnit(part.source_id, 'sale') >= SALE_RATE) return { price }
-  const markup = 1.12 + hashUnit(part.source_id, 'markup') * 0.25
-  return { price, originalPrice: toPrice(price * markup) }
+  const discount = 0.1 + hashUnit(part.source_id, 'markup') * 0.4
+  return { price, originalPrice: toPrice(price / (1 - discount)) }
 }
 
-/** PCPartPicker's CDN serves a sharper 1600px version next to the 256px thumbnail. */
 const largeImage = (url) =>
   url.includes('cdna.pcpartpicker.com') ? url.replace(/\.256p\.jpg$/, '.1600.jpg') : url
 
@@ -171,7 +159,6 @@ async function readDataset() {
 }
 
 function buildCategory(category, parts) {
-  // Same display name = same product listed more than once; keep the most-rated listing.
   const byName = new Map()
   for (const part of parts) {
     const specs = part.specs ?? {}
@@ -180,7 +167,6 @@ function buildCategory(category, parts) {
     if (existing && existing.rating_count >= (part.rating_count ?? 0)) continue
     byName.set(name, { ...part, rating_count: part.rating_count ?? 0, displayName: name })
   }
-  // Map keeps first-seen order, i.e. the dataset's PCPartPicker listing order (current parts first).
   return [...byName.values()].map((part) => ({
     id: part.source_id,
     name: part.displayName,
@@ -192,7 +178,6 @@ function buildCategory(category, parts) {
   }))
 }
 
-/** Round-robin across categories in listing order, so the home grid shows a mix. */
 function pickFeatured(byCategory) {
   const featured = []
   for (let i = 0; featured.length < FEATURED_COUNT; i++) {

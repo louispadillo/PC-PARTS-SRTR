@@ -1,3 +1,8 @@
+/**
+ * Promo code input with an Apply button, the demo codes hint, and the applied
+ * code with a Remove button.
+ */
+
 import { useId, useState } from 'react'
 import { useCart } from '../cart/CartContext'
 import styles from './PromoForm.module.css'
