@@ -1,0 +1,307 @@
+.page {
+  padding: 40px 0 88px;
+}
+
+.head {
+  margin-bottom: 28px;
+}
+
+.title {
+  margin-top: 10px;
+  font-size: clamp(34px, 4.4vw, 50px);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.lead {
+  margin-top: 12px;
+  max-width: 52ch;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+.slots {
+  display: grid;
+  gap: 12px;
+}
+
+.slot {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.slot[data-flagged] {
+  border-color: var(--warn);
+}
+
+.slotHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 22px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  text-align: left;
+  scroll-margin-top: 100px;
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e7e9ec;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.step[data-done] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.slotText {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.slotLabel {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.slotPick {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.price {
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.action {
+  flex: none;
+  min-width: 52px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.slotHead:hover .action {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.panel {
+  padding: 0 14px 16px;
+}
+
+.options {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  text-align: left;
+  transition: border-color 0.15s var(--ease);
+}
+
+.option:hover {
+  border-color: var(--ink);
+}
+
+.option[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.optionText {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.optionName {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.optionSpecs {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.warning {
+  font-size: 11.5px;
+  color: var(--danger);
+}
+
+.remove {
+  margin: 12px 8px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.remove:hover {
+  color: var(--ink);
+}
+
+.aside {
+  position: sticky;
+  top: 100px;
+  display: grid;
+  gap: 14px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.summaryTitle {
+  font-size: 16px;
+}
+
+.rows {
+  display: grid;
+  gap: 10px;
+}
+
+.rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13.5px;
+}
+
+.rows dt {
+  color: var(--muted);
+}
+
+.rows dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.issues {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--warn);
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--danger);
+  list-style: none;
+}
+
+.ok {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #06603a;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.total strong {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aside {
+    position: static;
+  }
+}
+
+@media (max-width: 620px) {
+  .page {
+    padding-top: 28px;
+  }
+
+  .slotHead {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .slotHead .price {
+    display: none;
+  }
+
+  .option {
+    padding: 12px;
+    gap: 10px;
+  }
+}

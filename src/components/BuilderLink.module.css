@@ -1,0 +1,11 @@
+.link {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--muted);
+  transition: color 0.15s var(--ease);
+}
+
+.link:hover {
+  color: var(--ink);
+}
