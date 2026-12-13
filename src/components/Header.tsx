@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useCart } from '../cart/CartContext'
+import { BuilderLink } from './BuilderLink'
 import styles from './Header.module.css'
 import { BagIcon, ChevronLeftIcon, LockIcon } from './icons'
 import { SearchBar } from './SearchBar'
@@ -43,20 +44,23 @@ export function Header() {
       ) : (
         <>
           <SearchBar query={query} onSearch={search} className={styles.search} />
-          <button
-            type="button"
-            className={styles.cart}
-            onClick={openCart}
-            aria-haspopup="dialog"
-            aria-expanded={isCartOpen}
-            aria-label={`Open cart, ${count} ${count === 1 ? 'item' : 'items'}`}
-          >
-            <BagIcon size={19} />
-            <span className={styles.cartLabel}>Cart</span>
-            <span className={styles.count} data-empty={count === 0}>
-              {count}
-            </span>
-          </button>
+          <div className={styles.actions}>
+            <BuilderLink />
+            <button
+              type="button"
+              className={styles.cart}
+              onClick={openCart}
+              aria-haspopup="dialog"
+              aria-expanded={isCartOpen}
+              aria-label={`Open cart, ${count} ${count === 1 ? 'item' : 'items'}`}
+            >
+              <BagIcon size={19} />
+              <span className={styles.cartLabel}>Cart</span>
+              <span className={styles.count} data-empty={count === 0}>
+                {count}
+              </span>
+            </button>
+          </div>
         </>
       )}
     </header>
