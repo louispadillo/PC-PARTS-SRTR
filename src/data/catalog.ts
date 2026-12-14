@@ -130,8 +130,8 @@ export function filterProducts(products: Product[], filters: ProductFilters): Pr
   )
 }
 
-const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
-export const formatPrice = (value: number) => usd.format(value)
+const cad = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' })
+export const formatPrice = (value: number) => cad.format(value)
 
 export const CATEGORY_LABELS: Record<CategoryId, string> = {
   cpu: 'Processing Units',

@@ -50,7 +50,7 @@ How the script processes the data:
 
 - **Images:** parts without a real product image are left out (about 9,650). Images load directly from PCPartPicker's and Amazon's servers.
 - **Names:** many dataset names are short (a GPU is just "Gigabyte GAMING OC"), so the script adds specs such as the chip, capacity, speed, wattage and color. Listings that end up with the same name are merged into one product.
-- **Prices:** about 1 in 6 parts has a real EUR price, converted to USD at 1.17. The rest get a stable made-up price estimated from their specs. About 12% of products get a "Low Price" sale price.
+- **Prices:** about 1 in 6 parts has a real EUR price, converted to CAD at 1.55. The rest get a stable made-up price estimated from their specs. About 12% of products get a "Low Price" sale price.
 
 The dataset is MIT-licensed and was scraped from PCPartPicker. Product images belong to their owners. They are used here only for a non-commercial school project.
 

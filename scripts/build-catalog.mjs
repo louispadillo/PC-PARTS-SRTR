@@ -8,7 +8,7 @@
  * merges duplicates, prices it, and writes compact per-category JSON to
  * public/data/.
  *
- * Prices: about 1 in 6 parts has a real EUR price, which is converted to USD.
+ * Prices: about 1 in 6 parts has a real EUR price, which is converted to CAD.
  * The rest get a stable "pretend" price estimated from their specs.
  *
  * Usage:
@@ -27,7 +27,7 @@ const OUT_DIR = path.join(ROOT, 'public', 'data')
 const DATASET_URL =
   'https://huggingface.co/datasets/Doshiba/pcpartpicker-parts-dataset/resolve/main/pcpartpicker_parts.jsonl'
 
-const EUR_TO_USD = 1.17
+const EUR_TO_CAD = 1.55
 const SALE_RATE = 0.12
 const FEATURED_COUNT = 480
 
@@ -139,7 +139,7 @@ const toPrice = (value) => Math.max(4.99, Math.round(value) - 0.01)
 function priceFor(category, part) {
   const price =
     part.price_eur != null
-      ? Math.round(part.price_eur * EUR_TO_USD * 100) / 100
+      ? Math.round(part.price_eur * EUR_TO_CAD * 100) / 100
       : toPrice(category.estimate(part.specs ?? {}) * (0.8 + hashUnit(part.source_id, 'price') * 0.45))
   if (hashUnit(part.source_id, 'sale') >= SALE_RATE) return { price }
   const discount = 0.1 + hashUnit(part.source_id, 'markup') * 0.4

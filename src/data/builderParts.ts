@@ -58,7 +58,7 @@ export interface BuilderPart {
   summary: string
 }
 
-const USD_PER_EUR = 1.17
+const CAD_PER_EUR = 1.55
 
 
 const MODERN_SOCKETS: Socket[] = ['AM4', 'AM5', 'LGA1700', 'LGA1851']
@@ -207,7 +207,7 @@ const datasetParts: BuilderPart[] = DATASET_PARTS.map((row) => {
       name,
       brand: row.brand,
       category: CATEGORY[row.slot],
-      priceCents: Math.round(row.priceEur * USD_PER_EUR * 100),
+      priceCents: Math.round(row.priceEur * CAD_PER_EUR * 100),
       stock: 5,
     },
   }
@@ -218,7 +218,7 @@ const CATALOG_CARDS = [
     id: '573223',
     brand: 'Gigabyte',
     name: 'Gigabyte Radeon RX 9070 XT GAMING OC 16 GB Black',
-    priceCents: 77091,
+    priceCents: 102130,
     imageUrl: 'https://cdna.pcpartpicker.com/static/forever/images/product/c667996432f428a46dd9e6286ff95b5f.1600.jpg',
     lengthMm: 288,
   },
@@ -226,7 +226,7 @@ const CATALOG_CARDS = [
     id: '573197',
     brand: 'Asus',
     name: 'Asus Radeon RX 9070 XT PRIME OC 16 GB Black',
-    priceCents: 84460,
+    priceCents: 111891,
     imageUrl: 'https://cdna.pcpartpicker.com/static/forever/images/product/a276b7c0da9743accbc0a6e0d88732df.1600.jpg',
     lengthMm: 312,
   },
@@ -234,7 +234,7 @@ const CATALOG_CARDS = [
     id: '573248',
     brand: 'Sapphire',
     name: 'Sapphire Radeon RX 9070 XT PULSE 16 GB Black',
-    priceCents: 84813,
+    priceCents: 112360,
     imageUrl: 'https://cdna.pcpartpicker.com/static/forever/images/product/476e6143a031380658f2fdb9d5a2126d.1600.jpg',
     lengthMm: 320,
   },
@@ -242,7 +242,7 @@ const CATALOG_CARDS = [
     id: '574001',
     brand: 'XFX',
     name: 'XFX Radeon RX 9070 XT Swift 16 GB Black',
-    priceCents: 77676,
+    priceCents: 102905,
     imageUrl: 'https://cdna.pcpartpicker.com/static/forever/images/product/c1c0551489e7f81cd521f6bfc7dac233.1600.jpg',
     lengthMm: 325,
   },
@@ -250,7 +250,7 @@ const CATALOG_CARDS = [
     id: '608010',
     brand: 'ASRock',
     name: 'ASRock Radeon RX 9070 XT Challenger 16 GB Black',
-    priceCents: 81899,
+    priceCents: 108498,
     imageUrl: 'https://cdna.pcpartpicker.com/static/forever/images/product/f016a332e2c52da6b3bc42013e651566.1600.jpg',
     lengthMm: 290,
   },

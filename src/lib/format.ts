@@ -2,9 +2,9 @@
  * Formatting helpers for money, item counts, short dates and first names.
  */
 
-const money = new Intl.NumberFormat('en-US', {
+const money = new Intl.NumberFormat('en-CA', {
   style: 'currency',
-  currency: 'USD',
+  currency: 'CAD',
 })
 
 export function formatMoney(cents: number): string {
@@ -16,7 +16,7 @@ export function formatItemCount(count: number): string {
 }
 
 export function formatShortDate(date: Date): string {
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat('en-CA', {
     weekday: 'short',
     month: 'short',
     day: 'numeric',
